@@ -1,0 +1,16 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/*.sh tests/*.sh
+      - run: bash tests/install.sh
+      - run: bash tests/backup.sh
+      - run: |
+          docker compose --env-file .env.example config --quiet
+          test "$(docker compose --env-file .env.example config --images)" = jellyfin/jellyfin:12.4
+          test "$(JELLYFIN_VERSION=test docker compose --env-file .env.example config --images)" = jellyfin/jellyfin:test

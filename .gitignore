@@ -1,0 +1,18 @@
+
+# Environment secrets and local configuration
+.env
+
+# Jellyfin persistent data
+config/
+cache/
+
+# Local media
+media/
+
+# Backups
+backups/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store

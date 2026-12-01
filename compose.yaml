@@ -1,0 +1,22 @@
+
+name: jellyfin-homelab
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:${JELLYFIN_VERSION:-12.4}
+    container_name: jellyfin
+    restart: unless-stopped
+
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${JELLYFIN_PORT:-8096}:8096"
+
+    volumes:
+      - "${CONFIG_DIR:-./config}:/config"
+      - "${CACHE_DIR:-./cache}:/cache"
+      - "${MEDIA_DIR:-./media}:/media:ro"
+
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+
+    # Jellyfin runs as the image's default user.
+    # Keep media read-only inside the container.
